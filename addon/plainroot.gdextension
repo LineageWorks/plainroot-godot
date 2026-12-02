@@ -9,6 +9,7 @@ linux.x86_64 = "res://bin/libplainroot_godot.so"
 linux.x86_64 = {
 "res://bin/libplainroot-config.so.1": "",
 "res://bin/libplainroot-core.so.0": "",
+"res://bin/libplainroot-game-scores.so.0": "",
 "res://bin/libplainroot-i18n.so.0": "",
 "res://bin/libplainroot-render.so.0": "",
 "res://bin/libplainroot-settings-client.so.0": "",
