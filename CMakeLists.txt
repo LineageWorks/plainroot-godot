@@ -12,7 +12,8 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(PLAINROOT_API REQUIRED plainroot-config plainroot-core plainroot-render
     plainroot-settings-client plainroot-ui)
 
-add_library(plainroot_godot SHARED src/extension.cpp src/preferences.cpp src/theme.cpp src/pause_panel.cpp)
+add_library(plainroot_godot SHARED
+    src/extension.cpp src/preferences.cpp src/score_table.cpp src/theme.cpp src/pause_panel.cpp)
 target_compile_features(plainroot_godot PRIVATE cxx_std_23)
 foreach(include_dir IN LISTS PLAINROOT_API_INCLUDE_DIRS)
     if(IS_DIRECTORY "${include_dir}")
@@ -30,4 +31,4 @@ set_target_properties(plainroot_godot PROPERTIES
     INSTALL_RPATH "$ORIGIN"
 )
 install(TARGETS plainroot_godot LIBRARY DESTINATION bin)
-install(FILES addon/plainroot.gdextension addon/pause_overlay.gd DESTINATION .)
+install(FILES addon/plainroot.gdextension addon/pause_overlay.gd addon/plainroot_score_rows.gd DESTINATION .)

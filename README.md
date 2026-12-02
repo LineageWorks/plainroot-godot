@@ -16,6 +16,15 @@ uses the Plainroot API libraries and the Games workspace's pinned Godot
   letters, digits, underscores, and hyphens. The extension uses the
   Plainroot games configuration directory under `XDG_CONFIG_HOME`, with
   `~/.config` as its fallback.
+- `PlainrootScoreTable.read(game_id)` returns an array of name and score pairs
+  in rank order, or `null` on a storage error.
+- `PlainrootScoreTable.submit(game_id, name, score, round_id)` records a
+  nonnegative score under a 32-character lowercase hexadecimal round ID.
+  Each game keeps its ten highest scores, with earlier entries first on
+  ties. Resubmitting a retained round is idempotent. Scores are stored in
+  `plainroot/games/<game_id>/scores.tsv` under `XDG_DATA_HOME`, with
+  `~/.local/share` as its fallback. The addon `plainroot_score_rows.gd`
+  provides a localized Godot Control for displaying these scores.
 - `PlainrootTheme.get_tokens(dark)` returns the built-in Plainroot UI
   palette and spacing tokens. Game Controls, materials, and other game
   code decide how to apply them.
@@ -32,7 +41,7 @@ adapter supports the draw commands used by the pause menu.
 ## Build and run
 
 Use `just build-snake-godot` or `just run-godot-demo` from the
-Plainroot Games workspace. The same CMake target is built into Snake
-and the independent 3D demo. `just stage-godot-demo` stages the Linux
+Plainroot Games workspace. The same CMake target is built into Snake,
+Blocks, and the independent 3D demo. `just stage-godot-demo` stages the Linux
 demo export with its runtime libraries. In the demo, toggle Dark mode
 to check both palette selection and preference persistence.

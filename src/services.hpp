@@ -22,6 +22,20 @@ class PlainrootGamePreferences final : public godot::RefCounted {
   static void _bind_methods();
 };
 
+class PlainrootScoreTable final : public godot::RefCounted {
+  GDCLASS(PlainrootScoreTable, godot::RefCounted)
+
+ public:
+  enum SubmitResult { SAVED, BELOW_CUTOFF, INVALID_NAME, SAVE_FAILED };
+
+  godot::Variant read(const godot::String& game_id) const;
+  int submit(const godot::String& game_id, const godot::String& name, int64_t score,
+             const godot::String& round_id) const;
+
+ protected:
+  static void _bind_methods();
+};
+
 class PlainrootTheme final : public godot::RefCounted {
   GDCLASS(PlainrootTheme, godot::RefCounted)
 
@@ -46,5 +60,7 @@ class PlainrootTheme final : public godot::RefCounted {
 };
 
 }  // namespace plainroot::godot_bridge
+
+VARIANT_ENUM_CAST(plainroot::godot_bridge::PlainrootScoreTable::SubmitResult);
 
 #endif

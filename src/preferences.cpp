@@ -1,10 +1,10 @@
 #include "services.hpp"
+#include "game_paths.hpp"
 
 #include <plainroot/config/config.hpp>
 #include <plainroot/core/filesystem.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
-#include <algorithm>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
@@ -18,22 +18,9 @@ namespace {
 constexpr std::size_t maximum_fields = 64;
 constexpr std::size_t maximum_source = 16384;
 
-std::string utf8(const godot::String& value) {
-  const auto bytes = value.utf8();
-  return {bytes.get_data(), static_cast<std::size_t>(bytes.length())};
-}
-
-bool safe_name(std::string_view name) {
-  return !name.empty() && name.size() <= 64 &&
-         std::all_of(name.begin(), name.end(), [](unsigned char ch) {
-           return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') ||
-                  ch == '_' || ch == '-';
-         });
-}
-
 std::string preferences_path(const godot::String& game_id) {
-  const std::string name = utf8(game_id);
-  if (!safe_name(name)) return {};
+  const std::string name = detail::utf8(game_id);
+  if (!detail::safe_name(name)) return {};
   std::filesystem::path root;
   if (const char* config = std::getenv("XDG_CONFIG_HOME");
       config != nullptr && config[0] == '/')
@@ -85,7 +72,7 @@ bool append_value(std::string& output, const godot::Variant& value) {
       return true;
     }
     case Variant::STRING: {
-      const auto text = utf8(static_cast<godot::String>(value));
+      const auto text = detail::utf8(static_cast<godot::String>(value));
       if (text.size() > maximum_source || text.find('\0') != std::string::npos)
         return false;
       output += lua_string(text);
@@ -155,8 +142,8 @@ godot::Dictionary PlainrootGamePreferences::read(
   for (auto i = 0; i < keys.size(); ++i) {
     const godot::Variant key = keys[i];
     if (key.get_type() != godot::Variant::STRING) continue;
-    const auto name = utf8(static_cast<godot::String>(key));
-    if (safe_name(name) && name != "version")
+    const auto name = detail::utf8(static_cast<godot::String>(key));
+    if (detail::safe_name(name) && name != "version")
       result[key] = read_value(root.get(name), defaults[key]);
   }
   return result;
@@ -171,8 +158,8 @@ bool PlainrootGamePreferences::write(const godot::String& game_id,
   for (auto i = 0; i < keys.size(); ++i) {
     const godot::Variant key = keys[i];
     if (key.get_type() != godot::Variant::STRING) return false;
-    const auto name = utf8(static_cast<godot::String>(key));
-    if (!safe_name(name) || name == "version") return false;
+    const auto name = detail::utf8(static_cast<godot::String>(key));
+    if (!detail::safe_name(name) || name == "version") return false;
     text += ", [" + lua_string(name) + "] = ";
     if (!append_value(text, fields[key]) || text.size() > maximum_source - 3)
       return false;

@@ -10,6 +10,7 @@ namespace {
 void initialize(godot::ModuleInitializationLevel level) {
   if (level != godot::MODULE_INITIALIZATION_LEVEL_SCENE) return;
   GDREGISTER_CLASS(PlainrootGamePreferences);
+  GDREGISTER_CLASS(PlainrootScoreTable);
   GDREGISTER_CLASS(PlainrootTheme);
   GDREGISTER_CLASS(PlainrootPausePanel);
 }
