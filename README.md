@@ -1,0 +1,33 @@
+# Plainroot Godot
+
+A shared Linux x86-64 Godot GDExtension for Plainroot Games. The extension
+uses the Plainroot API libraries and the Games workspace's pinned Godot
+4.8 RC1 and godot-cpp revisions.
+
+## Game-facing API
+
+- `PlainrootGamePreferences.read(game_id, defaults)` returns the requested
+  keys with values of the same type as their defaults. Missing or unreadable
+  preferences fall back to the supplied defaults.
+- `PlainrootGamePreferences.write(game_id, fields)` replaces the game
+  preferences atomically and returns a success flag. Supported values are
+  booleans, integers, finite floats, and strings. Pass the complete set of
+  values the game owns. Game IDs and field names accept lowercase ASCII
+  letters, digits, underscores, and hyphens. The extension uses the
+  Plainroot games configuration directory under `XDG_CONFIG_HOME`, with
+  `~/.config` as its fallback.
+- `PlainrootTheme.get_tokens(dark)` returns the built-in Plainroot UI
+  palette and spacing tokens. Game Controls, materials, and other game
+  code decide how to apply them.
+
+The `PlainrootPausePanel` and `pause_overlay.gd` implement a prototype
+for comparing a Plainroot widget tree to native Godot Controls. The
+adapter supports the draw commands used by the pause menu.
+
+## Build and run
+
+Use `just build-snake-godot` or `just run-godot-demo` from the
+Plainroot Games workspace. The same CMake target is built into Snake
+and the independent 3D demo. `just stage-godot-demo` stages the Linux
+demo export with its runtime libraries. In the demo, toggle Dark mode
+to check both palette selection and preference persistence.

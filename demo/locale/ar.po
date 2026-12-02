@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Dark theme"
+msgstr "السمة الداكنة"
