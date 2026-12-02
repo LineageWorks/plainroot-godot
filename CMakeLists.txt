@@ -9,7 +9,8 @@ if(NOT TARGET godot::cpp)
 endif()
 
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(PLAINROOT_API REQUIRED plainroot-config plainroot-core plainroot-render plainroot-ui)
+pkg_check_modules(PLAINROOT_API REQUIRED plainroot-config plainroot-core plainroot-render
+    plainroot-settings-client plainroot-ui)
 
 add_library(plainroot_godot SHARED src/extension.cpp src/preferences.cpp src/theme.cpp src/pause_panel.cpp)
 target_compile_features(plainroot_godot PRIVATE cxx_std_23)

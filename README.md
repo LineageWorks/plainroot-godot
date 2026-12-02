@@ -19,6 +19,11 @@ uses the Plainroot API libraries and the Games workspace's pinned Godot
 - `PlainrootTheme.get_tokens(dark)` returns the built-in Plainroot UI
   palette and spacing tokens. Game Controls, materials, and other game
   code decide how to apply them.
+- To follow Plainroot Appearance, call `follow_system_theme()` on the game
+  thread, then read `get_system_tokens(fallback_dark)`. Call
+  `dispatch_system_theme()` on the same thread to process Settingsd updates.
+  It returns true when the theme selection changed. The tokens include the
+  light or dark variant, which a game can use to select matching artwork.
 
 The `PlainrootPausePanel` and `pause_overlay.gd` implement a prototype
 for comparing a Plainroot widget tree to native Godot Controls. The

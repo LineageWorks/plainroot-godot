@@ -11,5 +11,6 @@ linux.x86_64 = {
 "res://bin/libplainroot-core.so.0": "",
 "res://bin/libplainroot-i18n.so.0": "",
 "res://bin/libplainroot-render.so.0": "",
+"res://bin/libplainroot-settings-client.so.0": "",
 "res://bin/libplainroot-ui.so.0": "",
 }
