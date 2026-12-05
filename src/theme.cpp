@@ -58,7 +58,7 @@ std::filesystem::path bundle_path(std::string_view id) {
 }
 
 bool load_theme(std::string_view id, plainroot_ui_theme_variant_v1 variant,
-                plainroot_ui_theme_v5& theme) {
+                plainroot_ui_theme_v5& theme, const char* target_id = nullptr) {
   const auto path = bundle_path(id);
   if (path.empty()) return false;
   core::filesystem::Buffer data;
@@ -68,6 +68,9 @@ bool load_theme(std::string_view id, plainroot_ui_theme_variant_v1 variant,
     return false;
   const auto json = data.text();
   theme.struct_size = sizeof(theme);
+  if (target_id)
+    return plainroot_ui_theme_parse_target_bundle_json_v1(
+               json.data(), json.size(), target_id, variant, &theme) == PLAINROOT_UI_RESULT_OK;
   if (variant != PLAINROOT_UI_THEME_VARIANT_FOLLOW_ACTIVE &&
       plainroot_ui_theme_parse_bundle_json_v1(json.data(), json.size(), variant,
                                              &theme) == PLAINROOT_UI_RESULT_OK)
@@ -118,11 +121,16 @@ bool PlainrootTheme::dispatch_system_theme() {
   return std::exchange(changed_, false);
 }
 
-godot::Dictionary PlainrootTheme::get_system_tokens(bool fallback_dark) const {
+plainroot_ui_theme_variant_v1 PlainrootTheme::system_variant() const {
   auto variant = PLAINROOT_UI_THEME_VARIANT_FOLLOW_ACTIVE;
   if (color_scheme_ == "prefer-light") variant = PLAINROOT_UI_THEME_VARIANT_LIGHT;
   if (color_scheme_ == "prefer-dark") variant = PLAINROOT_UI_THEME_VARIANT_DARK;
 
+  return variant;
+}
+
+godot::Dictionary PlainrootTheme::get_system_tokens(bool fallback_dark) const {
+  const auto variant = system_variant();
   plainroot_ui_theme_v5 theme{};
   if (load_theme(active_theme_, variant, theme)) {
     auto tokens = theme_tokens(theme.base.base);
@@ -134,6 +142,13 @@ godot::Dictionary PlainrootTheme::get_system_tokens(bool fallback_dark) const {
   return get_tokens(variant == PLAINROOT_UI_THEME_VARIANT_FOLLOW_ACTIVE
                         ? fallback_dark
                         : variant == PLAINROOT_UI_THEME_VARIANT_DARK);
+}
+
+godot::Dictionary PlainrootTheme::get_theme_target_tokens(const godot::String& target_id) const {
+  const auto id = target_id.utf8();
+  plainroot_ui_theme_v5 theme{};
+  if (!load_theme(active_theme_, system_variant(), theme, id.get_data())) return {};
+  return theme_tokens(theme.base.base);
 }
 
 void PlainrootTheme::on_setting_changed(void* data, plainroot_settings_key_v1 key,
@@ -153,6 +168,8 @@ void PlainrootTheme::on_setting_changed(void* data, plainroot_settings_key_v1 ke
 
 void PlainrootTheme::_bind_methods() {
   godot::ClassDB::bind_method(godot::D_METHOD("get_tokens", "dark"), &PlainrootTheme::get_tokens);
+  godot::ClassDB::bind_method(godot::D_METHOD("get_theme_target_tokens", "target_id"),
+                             &PlainrootTheme::get_theme_target_tokens);
   godot::ClassDB::bind_method(godot::D_METHOD("follow_system_theme"), &PlainrootTheme::follow_system_theme);
   godot::ClassDB::bind_method(godot::D_METHOD("dispatch_system_theme"), &PlainrootTheme::dispatch_system_theme);
   godot::ClassDB::bind_method(godot::D_METHOD("get_system_tokens", "fallback_dark"), &PlainrootTheme::get_system_tokens);

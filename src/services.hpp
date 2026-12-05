@@ -4,6 +4,7 @@
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <plainroot/settings/client.h>
+#include <plainroot/ui/theme.h>
 
 #include <string>
 
@@ -45,11 +46,13 @@ class PlainrootTheme final : public godot::RefCounted {
   void follow_system_theme();
   bool dispatch_system_theme();
   godot::Dictionary get_system_tokens(bool fallback_dark) const;
+  godot::Dictionary get_theme_target_tokens(const godot::String& target_id) const;
 
  protected:
   static void _bind_methods();
 
  private:
+  plainroot_ui_theme_variant_v1 system_variant() const;
   static void on_setting_changed(void* data, plainroot_settings_key_v1 key,
                                  const char* value);
 

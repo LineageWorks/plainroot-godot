@@ -35,6 +35,9 @@ uses the Plainroot API libraries and the Games workspace's pinned Godot
   `dispatch_system_theme()` on the same thread to process Settingsd updates.
   It returns true when the theme selection changed. The tokens include the
   light or dark variant, which a game can use to select matching artwork.
+  Read `get_theme_target_tokens(target_id)` to use an attached palette as a
+  whole or to pick values for specific graphics. An unavailable attachment
+  returns an empty dictionary.
 
 The `PlainrootPausePanel` and `pause_overlay.gd` implement a prototype
 for comparing a Plainroot widget tree to native Godot Controls. The
