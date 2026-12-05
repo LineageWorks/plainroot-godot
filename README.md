@@ -49,3 +49,8 @@ demo export with its runtime libraries. In the demo, toggle Dark mode
 to check both palette selection and preference persistence.
 Standalone extension builds require the `plainroot-game-scores` pkg-config
 package alongside the Plainroot API packages.
+
+## License
+
+The software is licensed under the [GNU General Public License](LICENSE),
+version 3 or any later version (`GPL-3.0-or-later`).
