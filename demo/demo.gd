@@ -12,6 +12,7 @@ func _ready() -> void:
 	mode.set_pressed_no_signal(stored.dark)
 	mode.toggled.connect(_select_theme)
 	_apply_theme(stored.dark)
+	mode.grab_focus()
 
 func _process(delta: float) -> void:
 	cube.rotate_y(delta * 0.7)
