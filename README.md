@@ -1,8 +1,8 @@
 # Plainroot Godot
 
 A shared Linux x86-64 Godot GDExtension for Plainroot Games. The extension
-uses the Plainroot API libraries and the Games workspace's pinned Godot
-4.8 RC1 and godot-cpp revisions.
+uses the Plainroot API libraries and the Godot editor, export templates,
+and godot-cpp revision pinned by the Games workspace.
 
 ## Game-facing API
 
