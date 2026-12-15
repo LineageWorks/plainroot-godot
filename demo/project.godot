@@ -11,7 +11,7 @@ window/size/viewport_width=960
 window/size/viewport_height=720
 
 [internationalization]
-locale/translations=PackedStringArray("res://locale/de.po", "res://locale/ru.po", "res://locale/ar.po", "res://locale/he.po")
+locale/translations=PackedStringArray("res://locale/de.po", "res://locale/ru.po", "res://locale/ar.po", "res://locale/he.po", "res://locale/it.po")
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
